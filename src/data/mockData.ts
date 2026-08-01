@@ -27,7 +27,7 @@ const lastNames = [
 ];
 
 export const generateMockData = (
-    totalRecords: number = 10000
+    totalRecords: number = 10
 ): Employee[] => {
     return Array.from({ length: totalRecords }, (_, index) => {
         const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
