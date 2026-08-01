@@ -1,35 +1,22 @@
-import { Layout, Typography } from "antd";
+import { Card, Layout } from "antd";
 
-const { Header, Content } = Layout;
-const { Title } = Typography;
+import PageHeader from "./components/Common/PageHeader";
+import EditableTable from "./components/Table/EditableTable";
+import TableToolbar from "./components/Table/TableToolbar";
+
+const { Content } = Layout;
 
 function App() {
   return (
     <Layout style={{ minHeight: "100vh" }}>
-      <Header
-        style={{
-          display: "flex",
-          alignItems: "center",
-          background: "#1677ff",
-        }}
-      >
-        <Title
-          level={3}
-          style={{
-            color: "#fff",
-            margin: 0,
-          }}
-        >
-          Editable Data Table
-        </Title>
-      </Header>
+      <Content style={{padding: 20,background: "#f5f5f5"}}>
+        <Card>
+          <PageHeader />
 
-      <Content
-        style={{
-          padding: "24px",
-        }}
-      >
-        <h2>Inital Setup</h2>
+          <TableToolbar />
+
+          <EditableTable />
+        </Card>
       </Content>
     </Layout>
   );
