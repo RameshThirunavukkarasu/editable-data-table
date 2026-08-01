@@ -1,16 +1,16 @@
 import type { Employee } from "../types/table";
 
 const firstNames = [
-    "John",
-    "Ram",
-    "Raj",
-    "David",
-    "Steve",
-    "Michael",
-    "Arun",
-    "Karthik",
-    "Ajay",
-    "Akash",
+    "Ramesh",
+    "Swetha",
+    "Raja",
+    "Praveen",
+    "Selva",
+    "Sundar",
+    "Kavi",
+    "Venkat",
+    "Dhiwakar",
+    "Sathish",
 ];
 
 const lastNames = [
