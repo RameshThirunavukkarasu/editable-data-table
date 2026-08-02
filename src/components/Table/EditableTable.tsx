@@ -112,14 +112,29 @@ const EditableTable = () => {
                 onSalaryChange={setMinimumSalary}
                 onClearFilters={handleClearFilters}
             />
+            <div
+                style={{
+                    marginBottom:16,
+                    fontWeight:600
+                }}
+            >
+
+            Total Employees : {filteredData.length}
+
+            </div>
             <Table<Employee>
-                rowKey="id"
-                columns={columns}
-                dataSource={filteredData}
-                pagination={false}
-                scroll={{ y: 600 }}
-                showSorterTooltip
-            />
+            rowKey="id"
+            size="middle"
+            bordered
+            columns={columns}
+            dataSource={filteredData}
+            pagination = {{ pageSize: 15,showSizeChanger: false }}
+            virtual
+            scroll={{
+                x: "max-content",
+                y: 650,
+            }}
+        />
         </>
     );
 };
