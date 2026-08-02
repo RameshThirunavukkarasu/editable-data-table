@@ -1,16 +1,19 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Table, message } from "antd";
 import type { Employee } from "../../types/table";
 import { generateMockData } from "../../data/mockData";
 import { validateEmployee } from "./validation";
 import { getColumns } from "./columns";
 import TableToolbar from "./TableToolbar";
+import { filterEmployees } from "../../utils/filter";
 
 const EditableTable = () => {
     const [tableData, setTableData] = useState<Employee[]>(generateMockData());
     const [editingRowId, setEditingRowId] = useState<number | null>(null);
     const [editingData, setEditingData] = useState<Employee | null>(null);
     const [history, setHistory] = useState<Record<number, Employee>>({});
+    const [searchText, setSearchText] = useState("");
+    const [minimumSalary, setMinimumSalary] = useState<number | null>(null);
 
     const resetEditing = () => {
         setEditingRowId(null);
@@ -24,6 +27,22 @@ const EditableTable = () => {
 
     const handleCancel = () => {
         resetEditing();
+    };
+
+    const filteredData = useMemo(() => {
+        return filterEmployees(tableData, {
+            searchText,
+            minimumSalary,
+        });
+    }, [
+        tableData,
+        searchText,
+        minimumSalary,
+    ]);
+
+    const handleClearFilters = () => {
+        setSearchText("");
+        setMinimumSalary(null);
     };
 
     const handleSave = () => {
@@ -86,11 +105,17 @@ const EditableTable = () => {
 
     return (
         <>
-            <TableToolbar />
+            <TableToolbar
+                searchText={searchText}
+                minimumSalary={minimumSalary}
+                onSearchChange={setSearchText}
+                onSalaryChange={setMinimumSalary}
+                onClearFilters={handleClearFilters}
+            />
             <Table<Employee>
                 rowKey="id"
                 columns={columns}
-                dataSource={tableData}
+                dataSource={filteredData}
                 pagination={false}
                 scroll={{
                     y: 600,
