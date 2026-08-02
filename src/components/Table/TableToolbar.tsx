@@ -1,55 +1,39 @@
 import { Button, Col, Input, InputNumber, Row } from "antd";
-import {
-  DownloadOutlined,
-  ClearOutlined,
-} from "@ant-design/icons";
 
 const TableToolbar = () => {
   return (
-    <>
-      <Row gutter={16}>
-        <Col span={6}>
-          <Input placeholder="Search Name" />
-        </Col>
+    <Row
+      gutter={[16, 16]}
+      align="middle"
+      style={{
+        marginBottom: 20,
+      }}
+    >
+      <Col xs={24} md={10}>
+        <Input.Search
+          placeholder="Search by Name or Email"
+          allowClear
+        />
+      </Col>
 
-        <Col span={6}>
-          <Input placeholder="Search Email" />
-        </Col>
+      <Col xs={24} md={6}>
+        <InputNumber
+          placeholder="Minimum Salary"
+          style={{
+            width: "100%",
+          }}
+        />
+      </Col>
 
-        <Col span={4}>
-          <InputNumber
-            placeholder="Min Salary"
-            style={{ width: "100%" }}
-          />
-        </Col>
-
-        <Col span={4}>
-          <InputNumber
-            placeholder="Max Salary"
-            style={{ width: "100%" }}
-          />
-        </Col>
-      </Row>
-
-      <Row
-        style={{
-          marginTop: 20,
-          marginBottom: 20,
-        }}
-      >
+      <Col xs={24} md={4}>
         <Button
-          type="primary"
-          icon={<DownloadOutlined />}
-          style={{ marginRight: 10 }}
+          block
+          danger
         >
-          Export CSV
-        </Button>
-
-        <Button danger icon={<ClearOutlined />}>
           Clear Filters
         </Button>
-      </Row>
-    </>
+      </Col>
+    </Row>
   );
 };
 
