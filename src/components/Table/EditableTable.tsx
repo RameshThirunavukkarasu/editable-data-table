@@ -117,9 +117,8 @@ const EditableTable = () => {
                 columns={columns}
                 dataSource={filteredData}
                 pagination={false}
-                scroll={{
-                    y: 600,
-                }}
+                scroll={{ y: 600 }}
+                showSorterTooltip
             />
         </>
     );

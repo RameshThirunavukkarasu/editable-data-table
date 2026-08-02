@@ -1,6 +1,7 @@
 import { Button, Input, InputNumber, Space } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import type { Employee } from "../../types/table";
+import { stringSorter, numberSorter } from "../../utils/sort";
 
 interface ColumnProps {
   editingRowId: number | null;
@@ -38,6 +39,7 @@ export const getColumns = ({
     {
       title: "Name",
       dataIndex: "name",
+      sorter: stringSorter("name", "name"),
 
       render: (_, record) => {
         if (editingRowId === record.id) {
@@ -48,9 +50,9 @@ export const getColumns = ({
                 setEditingData((prev) =>
                   prev
                     ? {
-                        ...prev,
-                        name: e.target.value,
-                      }
+                      ...prev,
+                      name: e.target.value,
+                    }
                     : null
                 )
               }
@@ -62,9 +64,11 @@ export const getColumns = ({
       },
     },
 
+
     {
       title: "Email",
       dataIndex: "email",
+      sorter: stringSorter("email", "email"),
 
       render: (_, record) => {
         if (editingRowId === record.id) {
@@ -75,9 +79,9 @@ export const getColumns = ({
                 setEditingData((prev) =>
                   prev
                     ? {
-                        ...prev,
-                        email: e.target.value,
-                      }
+                      ...prev,
+                      email: e.target.value,
+                    }
                     : null
                 )
               }
@@ -92,6 +96,7 @@ export const getColumns = ({
     {
       title: "Salary",
       dataIndex: "salary",
+      sorter: numberSorter("salary"),
 
       render: (_, record) => {
         if (editingRowId === record.id) {
@@ -103,15 +108,16 @@ export const getColumns = ({
                 setEditingData((prev) =>
                   prev
                     ? {
-                        ...prev,
-                        salary: Number(value),
-                      }
+                      ...prev,
+                      salary: Number(value),
+                    }
                     : null
                 )
               }
             />
           );
         }
+
         return record.salary;
       },
     },
@@ -119,6 +125,7 @@ export const getColumns = ({
     {
       title: "Quantity",
       dataIndex: "quantity",
+      sorter: numberSorter("quantity"),
 
       render: (_, record) => {
         if (editingRowId === record.id) {
@@ -130,15 +137,16 @@ export const getColumns = ({
                 setEditingData((prev) =>
                   prev
                     ? {
-                        ...prev,
-                        quantity: Number(value),
-                      }
+                      ...prev,
+                      quantity: Number(value),
+                    }
                     : null
                 )
               }
             />
           );
         }
+
         return record.quantity;
       },
     },
