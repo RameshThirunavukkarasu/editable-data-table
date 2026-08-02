@@ -6,6 +6,7 @@ interface TableToolbarProps {
     onSearchChange: (value: string) => void;
     onSalaryChange: (value: number | null) => void;
     onClearFilters: () => void;
+    onExport: () => void;
 }
 
 const TableToolbar = ({
@@ -14,6 +15,7 @@ const TableToolbar = ({
     onSearchChange,
     onSalaryChange,
     onClearFilters,
+    onExport,
 }: TableToolbarProps) => {
     return (
         <Row
@@ -50,6 +52,16 @@ const TableToolbar = ({
                     onClick={onClearFilters}
                 >
                     Clear Filters
+                </Button>
+            </Col>
+
+            <Col xs={24} md={4}>
+                <Button
+                    type="primary"
+                    block
+                    onClick={onExport}
+                >
+                    Export CSV
                 </Button>
             </Col>
         </Row>

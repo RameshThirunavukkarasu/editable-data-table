@@ -6,6 +6,7 @@ import { validateEmployee } from "./validation";
 import { getColumns } from "./columns";
 import TableToolbar from "./TableToolbar";
 import { filterEmployees } from "../../utils/filter";
+import { exportEmployeesToCsv } from "../../utils/exportCsv";
 
 const EditableTable = () => {
     const [tableData, setTableData] = useState<Employee[]>(generateMockData());
@@ -103,6 +104,10 @@ const EditableTable = () => {
         history,
     });
 
+    const handleExport = () => {
+        exportEmployeesToCsv(filteredData);
+    };
+
     return (
         <>
             <TableToolbar
@@ -111,6 +116,7 @@ const EditableTable = () => {
                 onSearchChange={setSearchText}
                 onSalaryChange={setMinimumSalary}
                 onClearFilters={handleClearFilters}
+                onExport={handleExport}
             />
             <div
                 style={{
